@@ -3,6 +3,7 @@
 <meta name="description" content="Map and log of open-source conflict events in Tigray and Amhara, 4–11 December 2026.">
 <style>
 :root{color-scheme:light dark;--color-fg:light-dark(#16181d,#eceef2);--color-fg-muted:light-dark(#5b616e,#a3a9b5);--color-bg:light-dark(#ffffff,#121417);--color-panel:light-dark(#ffffff,#1a1d22);--color-border-line:light-dark(#e2e4e9,#2c3038);--cds-radius:10px;--cds-pad-lg:18px;--cds-gap-lg:20px;--cds-gap-md:12px;--cds-chart-muted:light-dark(#8d939e,#6b717c);--cds-chart-axis:light-dark(#8a8f98,#7d838e);--cds-chart-grid:light-dark(#dfe2e7,#2f343c);--cds-text-secondary:light-dark(#555b66,#b0b5bf);--cds-surface-popover:light-dark(#fff,#20242a);--cds-border:light-dark(#d7dae0,#353a43);--cds-shadow-popover:0 6px 24px rgba(0,0,0,.18);--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:16px;--cds-font-size-heading:17px;--cds-font-weight-medium:600}
+.wrap{max-width:1320px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans)}
 .wrap{max-width:1280px;margin:0 auto;padding:28px max(4vw,16px) 40px}
@@ -522,110 +523,181 @@ const runAll=()=>{for(const n in DR)document.querySelectorAll('[data-draw="'+n+'
 window.addEventListener('load',()=>{runAll();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;dash.draw('map')}})});
 </script></head><body><main class="wrap">
 <style>
-.tg{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
-.tg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.01em;margin:0}
-.tg-lead{margin:6px 0 0;max-width:70ch;color:var(--color-fg);font-size:var(--cds-font-size-body)}
-.tg-note{margin:4px 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
-.tg-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:var(--cds-gap-md)}
-.tg-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
-.tg-kpi .n{font-family:var(--font-anthropic-serif);font-weight:400;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
-.tg-kpi .l{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
-.tg-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:var(--cds-gap-lg);align-items:start}
-@media(max-width:860px){.tg-main{grid-template-columns:minmax(0,1fr)}}
-.tg h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
-.tg-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 10px}
-.tg-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.tg-chip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer;min-height:32px}
-.tg-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
-.tg-mapbox{position:relative;width:100%;height:clamp(420px,62vw,640px)}
-.tg-mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.tg-mapbox .rg{stroke:var(--color-bg);stroke-width:1.2}
-.tg-mapbox .ct{fill:none;stroke:var(--cds-chart-axis);stroke-width:1;stroke-dasharray:3 3}
-.tg-mapbox text{font-family:var(--font-anthropic-sans);fill:var(--cds-text-secondary);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px}
-.tg-pin{cursor:pointer}
-.tg-pin path{stroke:#fff;stroke-width:1.3}
-.tg-pin:hover path,.tg-pin.on path{stroke:var(--color-fg);stroke-width:2}
-.tg-tip{position:absolute;z-index:3;max-width:300px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:10px 12px;font-size:13px;line-height:1.45;pointer-events:auto}
-.tg-tip b{display:block;font-size:14px;margin-bottom:2px}
-.tg-tip .m{color:var(--cds-text-secondary);font-size:12px}
+.tg{--nsag:#d0283e;--sf:#1f6b3d;--un:#7c828d;--rule:var(--color-border-line);--soft:color-mix(in srgb,var(--color-fg) 4%,var(--color-panel));font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:28px}
+.tg *{box-sizing:border-box;min-width:0}
+.tg-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;border-bottom:2px solid var(--color-fg);padding-bottom:18px}
+@media(max-width:760px){.tg-head{grid-template-columns:minmax(0,1fr)}}
+.tg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.015em;margin:0;max-width:30ch}
+.tg-lead{margin:12px 0 0;max-width:62ch;font-size:16.5px;line-height:1.55}
+.tg-lead b{font-weight:600;font-variant-numeric:tabular-nums}
+.tg-meta{font-size:13px;color:var(--color-fg-muted);line-height:1.6;text-align:right}
+@media(max-width:760px){.tg-meta{text-align:left}}
+.tg-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+@media(max-width:900px){.tg-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tg-kpi{padding:2px 16px 16px;border-left:1px solid var(--rule)}
+.tg-kpi:first-child{border-left:0;padding-left:0}
+@media(max-width:900px){.tg-kpi:nth-child(4){border-left:0;padding-left:0}.tg-kpi:nth-child(n+4){padding-top:14px;border-top:1px solid var(--rule)}}
+.tg-kpi .n{font-family:var(--font-anthropic-serif);font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.tg-kpi .l{font-size:13px;color:var(--color-fg-muted);margin-top:6px;line-height:1.35}
+.tg-kpi.claim .n{color:var(--nsag)}
+.tg-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:980px){.tg-main{grid-template-columns:minmax(0,1fr)}}
+.tg h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.005em}
+.tg-sub{color:var(--color-fg-muted);font-size:13px;margin:3px 0 12px;line-height:1.45}
+.tg-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tg-seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;padding:2px;background:var(--soft)}
+.tg-seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--color-fg-muted);padding:6px 12px;border-radius:6px;cursor:pointer;min-height:32px}
+.tg-seg button[aria-pressed=true]{background:var(--color-panel);color:var(--color-fg);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.tg-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;user-select:none}
+.tg-toggle input{width:16px;height:16px;accent-color:var(--nsag);margin:0}
+.tg-mapwrap{position:relative;border:1px solid var(--rule);border-radius:var(--cds-radius);overflow:hidden;background:color-mix(in srgb,#5b8bb0 9%,var(--color-panel))}
+.tg-map{position:relative;width:100%;height:clamp(440px,58vw,660px)}
+.tg-map svg{position:absolute;inset:0;width:100%;height:100%}
+.tg-map .land{fill:var(--color-panel);stroke:none}
+.tg-map .rg{stroke:color-mix(in srgb,var(--color-fg) 28%,transparent);stroke-width:.8}
+.tg-map .rg.focus{fill:color-mix(in srgb,var(--color-fg) 7%,var(--color-panel))}
+.tg-map .rg.other{fill:var(--color-panel)}
+.tg-map .bd{fill:none;stroke:color-mix(in srgb,var(--color-fg) 55%,transparent);stroke-width:1.1;stroke-dasharray:4 3}
+.tg-map .country{font-size:11px;letter-spacing:.18em;fill:color-mix(in srgb,var(--color-fg) 42%,transparent)}
+.tg-map .region{font-family:var(--font-anthropic-serif);font-size:15px;font-style:italic;fill:color-mix(in srgb,var(--color-fg) 50%,transparent)}
+.tg-map .town{font-size:11px;fill:var(--color-fg-muted);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px}
+.tg-pin{cursor:pointer;transition:opacity .15s}
+.tg-pin .p{stroke-width:1.2}
+.tg-pin.solid .p{stroke:#fff}
+.tg-pin.claim .p{fill:var(--color-panel);stroke-width:1.9;stroke-dasharray:3 1.6}
+.tg-pin.on .p,.tg-pin:hover .p,.tg-pin:focus .p{stroke-width:2.2;stroke-dasharray:none}
+.tg-pin:focus{outline:none}
+.tg-dim .tg-pin:not(.on){opacity:.35}
+.tg-legend{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--color-panel) 92%,transparent);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.7;max-width:calc(100% - 20px);backdrop-filter:blur(4px)}
+.tg-legend .r{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tg-legend svg{flex:none}
+.tg-legend hr{border:0;border-top:1px solid var(--rule);margin:4px 0}
+@media(max-width:520px){.tg-legend{position:static;border:0;border-top:1px solid var(--rule);border-radius:0;display:flex;flex-wrap:wrap;gap:2px 14px;max-width:none}.tg-legend hr{display:none}}
+.tg-tip{position:absolute;z-index:5;width:min(310px,calc(100% - 16px));background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.45}
+.tg-tip .t{font-weight:600;font-size:14.5px;line-height:1.3}
+.tg-tip .m{color:var(--cds-text-secondary);font-size:12px;margin-top:2px}
+.tg-tip .s{margin:8px 0}
 .tg-tip a{color:inherit}
-.tg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--color-fg-muted)}
-.tg-legend span{display:inline-flex;align-items:center;gap:6px}
-.tg-legend i{width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:inline-block}
-.tg-side{display:grid;gap:var(--cds-gap-lg)}
-.tg-rows{display:grid;gap:7px}
-.tg-row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px}
-.tg-row .bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--cds-chart-grid) 40%,transparent)}
-.tg-row .bar i{display:block;height:100%}
-.tg-row .v{text-align:right;font-variant-numeric:tabular-nums}
-.tg-trow{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em}
+.tg-badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.tg-badge.c{background:color-mix(in srgb,var(--sf) 14%,transparent);color:var(--sf)}
+.tg-badge.r{background:var(--soft);color:var(--color-fg-muted);border-color:var(--rule)}
+.tg-badge.x{background:transparent;color:var(--nsag);border:1px dashed var(--nsag)}
+.tg-side{display:grid;gap:28px}
+.tg-block{border-top:1px solid var(--color-fg);padding-top:12px}
+.tg-lanes{position:relative;width:100%;height:178px}
+.tg-lanes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tg-lanes text{font-size:11.5px;fill:var(--color-fg-muted)}
+.tg-lanes .lane{fill:var(--soft)}
+.tg-lanes .dot{cursor:pointer}
+.tg-lanes .dot.claim{fill:var(--color-panel);stroke-dasharray:2 1.5;stroke-width:1.5}
+.tg-lanes .dot.solid{stroke:var(--color-panel);stroke-width:1}
+.tg-lanes .dot.on{stroke:var(--color-fg);stroke-width:2;stroke-dasharray:none}
+.tg-lanes .gap{fill:none;stroke:color-mix(in srgb,var(--color-fg) 25%,transparent);stroke-dasharray:2 3}
+.tg-conf{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px;margin:4px 0 10px}
+.tg-conf i{display:block;height:100%}
+.tg-conf-rows{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;font-size:13px;align-items:center}
+.tg-conf-rows .v{font-variant-numeric:tabular-nums;text-align:right}
+.tg-sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tg-types{display:grid;gap:6px}
+.tg-type{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 1.6em;gap:10px;align-items:center;font-size:13px}
+.tg-type .b{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.tg-type .b i{display:block;height:100%;background:var(--color-fg)}
+.tg-type .v{text-align:right;font-variant-numeric:tabular-nums}
+.tg-log{border-top:2px solid var(--color-fg);padding-top:14px}
 .tg-scroll{overflow-x:auto}
-.tg table{width:100%;border-collapse:collapse;font-size:13px}
-.tg th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:8px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
-.tg td{padding:8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
-.tg td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
-.tg .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.tg .conf{font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
-.tg tr.hit{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
-.tg details{font-size:13px;color:var(--color-fg-muted)}
-@media(max-width:600px){.tg-hide{display:none}}
+.tg table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tg th{text-align:left;font-size:12px;font-weight:600;color:var(--color-fg-muted);padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.tg td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+.tg td.d{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tg td.pl{font-weight:600;min-width:9em}
+.tg td.pl small{display:block;font-weight:400;color:var(--color-fg-muted);font-size:12px}
+.tg td.w{min-width:18em;max-width:44em}
+.tg td.src a{color:inherit}
+.tg tr{cursor:pointer}
+.tg tr.on td{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.tg tr.claimrow td.w{color:color-mix(in srgb,var(--color-fg) 82%,transparent)}
+.tg .act{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tg .act i{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:700px){.tg .hide-s{display:none}}
+.tg-foot{font-size:12.5px;color:var(--color-fg-muted);line-height:1.55;max-width:90ch}
 </style>
 
 <div class="tg">
-  <header id="top">
-    <h1>Tigray and Amhara conflict events, 4–11 December 2026</h1>
-    <p class="tg-lead">Fighting clustered in Irob woreda on Tigray's eastern border with Eritrea, which accounts for <b data-draw="irob" data-source="summary" data-field="irob" data-row="0">—</b> of the <b data-draw="total2" data-source="summary" data-field="total" data-row="0">—</b> events logged. In Amhara the pattern was Fano pressure in Gojjam and North Shewa alongside unverified reports of RSF fighters around Gondar and Metema.</p>
-    <p class="tg-note">Open-source events compiled from ACLED alerts, Critical Threats, EEPA, Mereja, Wazema and others. Many are claims by a party to the fighting and are labelled as such. Nothing new and specific was found for 9–11 December, when the main trackers had not yet published. Pins in villages marked "approx." are placed at the woreda or road, not the exact site.</p>
+  <header class="tg-head" id="top">
+    <div>
+      <h1>Conflict events in Tigray and Amhara, 4–11 December 2026</h1>
+      <p class="tg-lead">The war's sharpest edge was Irob, on Tigray's border with Eritrea, which saw <b data-draw="irob" data-source="summary" data-field="irob" data-row="0">—</b> of the <b data-draw="total2" data-source="summary" data-field="total" data-row="0">—</b> events: drone strikes, shelling and daily clashes between federal forces and the TDF. In Amhara, Fano pressed in Gojjam and North Shewa while the reports of RSF fighters around Gondar and Metema remained one-sided claims.</p>
+    </div>
+    <div class="tg-meta">Window: 4–11 December 2026<br>Open sources: ACLED, Critical Threats, EEPA, Mereja, Wazema<br>No specific events found for 9–11 December</div>
   </header>
 
   <section class="tg-kpis" id="kpis" data-embeddable>
-    <div class="tg-card tg-kpi"><div class="n dash-skeleton" data-draw="k-total" data-source="summary" data-field="total" data-row="0">—</div><div class="l">Events logged, 4–11 Dec</div></div>
-    <div class="tg-card tg-kpi"><div class="n dash-skeleton" data-draw="k-tig" data-source="summary" data-field="tigray" data-row="0">—</div><div class="l">In Tigray</div></div>
-    <div class="tg-card tg-kpi"><div class="n dash-skeleton" data-draw="k-amh" data-source="summary" data-field="amhara" data-row="0">—</div><div class="l">In Amhara</div></div>
-    <div class="tg-card tg-kpi"><div class="n dash-skeleton" data-draw="k-air" data-source="summary" data-field="strikes" data-row="0">—</div><div class="l">Drone strikes and shelling</div></div>
-    <div class="tg-card tg-kpi"><div class="n dash-skeleton" data-draw="k-cl" data-source="summary" data-field="clashes" data-row="0">—</div><div class="l">Clashes and ambushes</div></div>
+    <div class="tg-kpi"><div class="n" data-draw="k-total" data-source="summary" data-field="total" data-row="0">—</div><div class="l">Events logged</div></div>
+    <div class="tg-kpi"><div class="n" data-draw="k-tig" data-source="summary" data-field="tigray" data-row="0">—</div><div class="l">In Tigray</div></div>
+    <div class="tg-kpi"><div class="n" data-draw="k-amh" data-source="summary" data-field="amhara" data-row="0">—</div><div class="l">In Amhara</div></div>
+    <div class="tg-kpi"><div class="n" data-draw="k-air" data-source="summary" data-field="strikes" data-row="0">—</div><div class="l">Drone strikes and shelling</div></div>
+    <div class="tg-kpi"><div class="n" data-draw="k-cl" data-source="summary" data-field="clashes" data-row="0">—</div><div class="l">Clashes and ambushes</div></div>
+    <div class="tg-kpi claim"><div class="n" data-draw="k-claim" data-source="summary" data-field="claims" data-row="0">—</div><div class="l">One-sided claims or unverified</div></div>
   </section>
 
   <div class="tg-main">
-    <section class="tg-card" id="map-card" data-embeddable>
-      <h2>Where the events happened</h2>
-      <p class="tg-sub">Pins coloured by actor. Point at or tap a pin for what happened and its source. Use the Irob close-up to separate the cluster on the Eritrean border.</p>
-      <div class="tg-ctrl" role="group" aria-label="Filter by region">
-        <button type="button" class="tg-chip" data-reg="" aria-pressed="true">Both regions</button>
-        <button type="button" class="tg-chip" data-reg="Tigray" aria-pressed="false">Tigray</button>
-        <button type="button" class="tg-chip" data-reg="Amhara" aria-pressed="false">Amhara</button>
-        <button type="button" class="tg-chip" data-reg="Irob" aria-pressed="false">Irob close-up</button>
+    <section id="map-card" data-embeddable>
+      <div class="tg-bar">
+        <div>
+          <h2>Where it happened</h2>
+          <p class="tg-sub" style="margin-bottom:0">Point at or tap a marker for the event and its source.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center">
+          <div class="tg-seg" role="group" aria-label="Map view">
+            <button type="button" data-view="" aria-pressed="true">Both</button>
+            <button type="button" data-view="Tigray" aria-pressed="false">Tigray</button>
+            <button type="button" data-view="Amhara" aria-pressed="false">Amhara</button>
+            <button type="button" data-view="Irob" aria-pressed="false">Irob close-up</button>
+          </div>
+          <label class="tg-toggle"><input type="checkbox" id="tg-claims" checked> One-sided claims</label>
+        </div>
       </div>
-      <div class="tg-mapbox dash-skeleton" data-draw="map" data-source="events boundaries"></div>
-      <div class="tg-legend">
-        <span><i style="background:#d62839"></i>Non-State Armed Group (NSAG): TDF, Fano, RSF</span>
-        <span><i style="background:#1d6b3a"></i>Security Forces: ENDF, federal police</span>
-        <span><i style="background:#8a8f98"></i>Unattributed or disputed</span>
+      <div class="tg-mapwrap">
+        <div class="tg-map dash-skeleton" data-draw="map" data-source="events boundaries"></div>
+        <div class="tg-legend" aria-label="Map key">
+          <div class="r"><svg width="12" height="16" viewBox="-7 -17 14 18"><path d="M0,0 C-1.3,-4 -5.5,-6.5 -5.5,-10.5 A5.5,5.5 0 1 1 5.5,-10.5 C5.5,-6.5 1.3,-4 0,0 Z" fill="#d0283e" stroke="#fff"/></svg>Non-State Armed Group (TDF, Fano, RSF)</div>
+          <div class="r"><svg width="12" height="16" viewBox="-7 -17 14 18"><path d="M0,0 C-1.3,-4 -5.5,-6.5 -5.5,-10.5 A5.5,5.5 0 1 1 5.5,-10.5 C5.5,-6.5 1.3,-4 0,0 Z" fill="#1f6b3d" stroke="#fff"/></svg>Security Forces (ENDF, federal police)</div>
+          <div class="r"><svg width="12" height="16" viewBox="-7 -17 14 18"><path d="M0,0 C-1.3,-4 -5.5,-6.5 -5.5,-10.5 A5.5,5.5 0 1 1 5.5,-10.5 C5.5,-6.5 1.3,-4 0,0 Z" fill="#7c828d" stroke="#fff"/></svg>Unattributed or disputed</div>
+          <hr>
+          <div class="r"><svg width="12" height="16" viewBox="-7 -17 14 18"><path d="M0,0 C-1.3,-4 -5.5,-6.5 -5.5,-10.5 A5.5,5.5 0 1 1 5.5,-10.5 C5.5,-6.5 1.3,-4 0,0 Z" fill="none" stroke="#7c828d" stroke-width="1.6" stroke-dasharray="2.2 1.6"/></svg>Hollow: one-sided claim or unverified</div>
+        </div>
       </div>
-      <p class="tg-note">Clashes between the TDF or Fano and federal forces are coded under NSAG. Dashed lines are international borders; shaded areas are Tigray and Amhara. Regional outlines are simplified, so pins near a boundary can look slightly off.</p>
+      <p class="tg-foot" style="margin-top:10px">Clashes between the TDF or Fano and federal forces are coloured as NSAG. Markers for places given only by district or road sit at the district or road. Regional outlines are simplified.</p>
     </section>
 
     <div class="tg-side">
-      <section class="tg-card" id="by-day" data-embeddable>
-        <h2>Events by day</h2>
-        <p class="tg-sub">By the day each event started. Multi-day events count once.</p>
-        <div class="tg-rows dash-skeleton" data-draw="days" data-source="byday"></div>
-        <div class="tg-legend"><span><i style="background:var(--tg-c1,#c2410c);border-radius:2px;transform:none"></i>Tigray</span><span><i style="background:#2b6cb0;border-radius:2px;transform:none"></i>Amhara</span></div>
+      <section class="tg-block" id="by-day" data-embeddable>
+        <h2>Day by day</h2>
+        <p class="tg-sub">Each dot is one event, placed on the day it began. Multi-day events show once.</p>
+        <div class="tg-lanes dash-skeleton" data-draw="lanes" data-source="events"></div>
       </section>
-      <section class="tg-card" id="by-type" data-embeddable>
-        <h2>What kind of events</h2>
-        <p class="tg-sub">Count of events by type.</p>
-        <div class="tg-rows dash-skeleton" data-draw="types" data-source="bytype"></div>
+
+      <section class="tg-block" id="confidence" data-embeddable>
+        <h2>How solid is the reporting</h2>
+        <p class="tg-sub">Confirmed: an ACLED alert. Reported: media citing residents or trackers. Claimed: a party to the fighting. Unverified: the outlet itself could not confirm.</p>
+        <div class="tg-conf" data-draw="confbar" data-source="byconf"></div>
+        <div class="tg-conf-rows dash-skeleton" data-draw="confrows" data-source="byconf"></div>
+      </section>
+
+      <section class="tg-block" id="by-type" data-embeddable>
+        <h2>Kinds of event</h2>
+        <p class="tg-sub">Number of events of each type.</p>
+        <div class="tg-types dash-skeleton" data-draw="types" data-source="bytype"></div>
       </section>
     </div>
   </div>
 
-  <section class="tg-card" id="log" data-embeddable>
+  <section class="tg-log" id="log" data-embeddable>
     <h2>Incident log</h2>
-    <p class="tg-sub">Every event on the map, oldest first. Confidence: monitor-confirmed (ACLED alert), reported (media citing residents or trackers), claimed (statement by a party), unverified (could not be confirmed by the outlet itself).</p>
+    <p class="tg-sub">Follows the map's view and claims setting. Select a row to find it on the map.</p>
     <div class="tg-scroll">
       <table data-source="events" data-row-key="id" aria-label="Incident log">
-        <thead><tr><th data-field="date">Date</th><th data-field="region">Region</th><th data-field="place">Place</th><th data-field="event_type">Type</th><th data-field="summary">What happened</th><th data-field="confidence" class="tg-hide">Confidence</th><th data-field="source">Source</th></tr></thead>
+        <thead><tr><th data-field="date">Date</th><th data-field="place">Place</th><th data-field="event_type" class="hide-s">Type</th><th data-field="actor_sector" class="hide-s">Actor</th><th data-field="summary">What happened</th><th data-field="confidence">Confidence</th><th data-field="source">Source</th></tr></thead>
         <tbody data-draw="log"></tbody>
       </table>
     </div>
@@ -634,17 +706,28 @@ window.addEventListener('load',()=>{runAll();let w=innerWidth;addEventListener('
 
 <script>
 {
-  const COL = {'NSAG': '#d62839', 'Security Forces': '#1d6b3a', 'Unattributed': '#8a8f98'};
-  const REG = {Tigray: '#c2410c', Amhara: '#2b6cb0'};
-  window.tgState = window.tgState || {reg: '', sel: null};
-  const isHttp = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
-  const fmtD = (s) => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return d + ' Dec'; };
-  const span = (r) => r.end_date ? fmtD(r.date) + '–' + fmtD(r.end_date).replace(' Dec', '') + ' Dec' : fmtD(r.date);
-  const span2 = (r) => r.end_date ? (+r.date.slice(8)) + '–' + fmtD(r.end_date) : fmtD(r.date);
-  window.tgSpan = span2;
+  window.tgState = window.tgState || {view: '', claims: true, sel: null};
+  window.tgCOL = {'NSAG': '#d0283e', 'Security Forces': '#1f6b3d', 'Unattributed': '#7c828d'};
+  window.tgOneSided = (r) => r.confidence === 'Claimed' || r.confidence === 'Unverified';
+  window.tgIROB = /Irob|Dawhan|Alitena|Asimba|Adigrat|Zalambessa/;
+  window.tgVisible = (rows) => rows.filter((r) => {
+    const v = window.tgState.view;
+    if (v === 'Irob' ? !window.tgIROB.test(r.place) : (v && r.region !== v)) return false;
+    return window.tgState.claims || !window.tgOneSided(r);
+  });
+  window.tgSpan = (r) => {
+    const d = +r.date.slice(8);
+    return r.end_date ? d + '–' + (+r.end_date.slice(8)) + ' Dec' : d + ' Dec';
+  };
+  window.tgIsHttp = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
+  window.tgSelect = (id) => {
+    window.tgState.sel = id;
+    document.querySelectorAll('[data-eid]').forEach((n) => n.classList.toggle('on', n.getAttribute('data-eid') === id));
+    document.querySelectorAll('.tg-map').forEach((m) => m.classList.toggle('tg-dim', !!id));
+  };
 
   dash.calc('summary', {
-    title: 'Headline counts', description: 'Counts of logged events by region and kind.',
+    title: 'Headline counts', description: 'Counts of logged events by region, kind and reliability.',
     inputs: ['events'],
     fn: (events) => {
       const t = (re) => events.filter((e) => re.test(e.event_type)).length;
@@ -654,53 +737,45 @@ window.addEventListener('load',()=>{runAll();let w=innerWidth;addEventListener('
         amhara: events.filter((e) => e.region === 'Amhara').length,
         strikes: t(/Drone strike|Shelling/),
         clashes: t(/Armed clash|Ambush/),
+        claims: events.filter((e) => e.confidence === 'Claimed' || e.confidence === 'Unverified').length,
         irob: events.filter((e) => /Irob|Dawhan|Alitena|Asimba/.test(e.place)).length,
       }];
     },
   });
-  dash.calc('byday', {
-    title: 'Events by start day', description: 'Events per day of the window, split by region, by the day each event started.',
+  dash.calc('byconf', {
+    title: 'Events by reliability', description: 'Number of events at each confidence level.',
     inputs: ['events'],
-    fn: (events) => {
-      const out = [];
-      for (let d = 4; d <= 11; d++) {
-        const day = '2026-12-' + String(d).padStart(2, '0');
-        const on = events.filter((e) => e.date === day);
-        out.push({day, tigray: on.filter((e) => e.region === 'Tigray').length, amhara: on.filter((e) => e.region === 'Amhara').length, total: on.length});
-      }
-      return out;
-    },
+    fn: (events) => ['Monitor-confirmed', 'Reported', 'Claimed', 'Unverified'].map((confidence) => ({confidence, n: events.filter((e) => e.confidence === confidence).length})),
   });
   dash.calc('bytype', {
     title: 'Events by type', description: 'Number of logged events of each type.',
     inputs: ['events'],
-    fn: (events) => {
-      const m = d3.rollup(events, (v) => v.length, (e) => e.event_type);
-      return Array.from(m, ([event_type, n]) => ({event_type, n})).sort((a, b) => b.n - a.n || a.event_type.localeCompare(b.event_type));
-    },
+    fn: (events) => Array.from(d3.rollup(events, (v) => v.length, (e) => e.event_type), ([event_type, n]) => ({event_type, n}))
+      .sort((a, b) => b.n - a.n || a.event_type.localeCompare(b.event_type)),
   });
 
   const num = (field) => (el) => {
     const s = dash.data('summary');
-    el.classList.remove('dash-skeleton');
     el.textContent = s.status === 'ok' && s.data && s.data[0] ? String(s.data[0][field]) : '—';
   };
-  [['irob', 'irob'], ['total2', 'total'], ['k-total', 'total'], ['k-tig', 'tigray'], ['k-amh', 'amhara'], ['k-air', 'strikes'], ['k-cl', 'clashes']].forEach(([n, f]) => dash.draw(n, num(f)));
+  [['irob', 'irob'], ['total2', 'total'], ['k-total', 'total'], ['k-tig', 'tigray'], ['k-amh', 'amhara'], ['k-air', 'strikes'], ['k-cl', 'clashes'], ['k-claim', 'claims']].forEach(([n, f]) => dash.draw(n, num(f)));
 
-  document.querySelectorAll('.tg-chip[data-reg]').forEach((b) => b.addEventListener('click', () => {
-    window.tgState.reg = b.getAttribute('data-reg');
+  const redraw = () => { dash.draw('map'); dash.draw('log'); dash.draw('lanes'); };
+  document.querySelectorAll('.tg-seg button[data-view]').forEach((b) => b.addEventListener('click', () => {
+    window.tgState.view = b.getAttribute('data-view');
     window.tgState.sel = null;
-    document.querySelectorAll('.tg-chip[data-reg]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    dash.draw('map'); dash.draw('log');
+    document.querySelectorAll('.tg-seg button[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    redraw();
+  }));
+  document.querySelectorAll('#tg-claims').forEach((c) => c.addEventListener('change', () => {
+    window.tgState.claims = c.checked; window.tgState.sel = null; redraw();
   }));
 }
 </script>
 
 <script>
 {
-  const COL = {'NSAG': '#d62839', 'Security Forces': '#1d6b3a', 'Unattributed': '#8a8f98'};
-  const isHttp = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
-  const pinPath = 'M0,0 C-2,-6 -8,-10 -8,-16 A8,8 0 1 1 8,-16 C8,-10 2,-6 0,0 Z';
+  const PIN = 'M0,0 C-1.3,-4 -5.5,-6.5 -5.5,-10.5 A5.5,5.5 0 1 1 5.5,-10.5 C5.5,-6.5 1.3,-4 0,0 Z';
 
   dash.draw('map', (el) => {
     const ev = dash.data('events'), geo = dash.data('boundaries');
@@ -710,98 +785,141 @@ window.addEventListener('load',()=>{runAll();let w=innerWidth;addEventListener('
       return;
     }
     el.textContent = '';
-    const W = el.clientWidth, H = el.clientHeight;
+    el.classList.remove('tg-dim');
+    const W = el.clientWidth, H = el.clientHeight, v = window.tgState.view;
     const feats = geo.data.features;
-    const reg = window.tgState.reg;
-    const IROB = /Irob|Dawhan|Alitena|Asimba|Adigrat|Zalambessa/;
-    const focus = reg === 'Irob' ? {type: 'MultiPoint', coordinates: [[39.28, 14.18], [39.72, 14.6]]}
-      : {type: 'FeatureCollection', features: feats.filter((f) => f.properties.kind === 'region' && (reg ? f.properties.name === reg : (f.properties.name === 'Tigray' || f.properties.name === 'Amhara')))};
-    const proj = d3.geoMercator().fitExtent([[20, 34], [W - 20, H - 14]], focus);
+    const regs = feats.filter((f) => f.properties.kind === 'region');
+    const focus = v === 'Irob' ? {type: 'MultiPoint', coordinates: [[39.3, 14.2], [39.72, 14.58]]}
+      : {type: 'FeatureCollection', features: regs.filter((f) => v ? f.properties.name === v : /Tigray|Amhara/.test(f.properties.name))};
+    const proj = d3.geoMercator().fitExtent([[24, 30], [W - 24, H - 24]], focus);
     const path = d3.geoPath(proj);
-    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Map of Tigray and Amhara with conflict events from 4 to 11 December 2026');
-    svg.append('g').selectAll('path').data(feats.filter((f) => f.properties.kind === 'region' && reg !== 'Irob')).join('path')
-      .attr('class', 'rg').attr('d', path)
-      .style('fill', (f) => (f.properties.name === 'Tigray' || f.properties.name === 'Amhara') && (!reg || reg === f.properties.name || (reg === 'Irob' && f.properties.name === 'Tigray'))
-        ? 'color-mix(in srgb, var(--cds-chart-muted) 30%, var(--color-panel))'
-        : 'color-mix(in srgb, var(--cds-chart-muted) 10%, var(--color-panel))');
-    svg.append('g').selectAll('path').data(feats.filter((f) => f.properties.kind === 'country' && f.properties.name !== 'Ethiopia')).join('path').attr('class', 'ct').attr('d', path);
-    svg.append('path').attr('class', 'ct').style('stroke-dasharray', 'none').style('opacity', .55).attr('d', path(feats.find((f) => f.properties.name === 'Ethiopia') || {type: 'Feature', geometry: null}) || '');
-    const lab = [['TIGRAY', 38.6, 13.55], ['AMHARA', 38.3, 11.3], ['ERITREA', 38.6, 15.1], ['SUDAN', 35.4, 13.9], ['AFAR', 40.6, 12.6]];
-    if (reg === 'Irob') lab.length = 0, lab.push(['ERITREA', 39.5, 14.58], ['TIGRAY', 39.4, 14.2]);
-    const fs = W < 520 ? 11 : 12;
-    svg.append('g').selectAll('text').data(lab).join('text').attr('x', (d) => proj([d[1], d[2]])[0]).attr('y', (d) => proj([d[1], d[2]])[1])
-      .attr('text-anchor', 'middle').style('font-size', fs + 'px').style('letter-spacing', '.12em').text((d) => d[0])
-      .filter((d) => { const [x, y] = proj([d[1], d[2]]); return x < 20 || x > W - 20 || y < 12 || y > H - 6; }).remove();
-    const towns = reg === 'Irob' ? [['Adigrat', 39.462, 14.277], ['Zalambessa', 39.39, 14.53], ['Dawhan', 39.625, 14.415], ['Alitena', 39.52, 14.45], ['Asimba', 39.66, 14.36]]
-      : [['Mekelle', 39.475, 13.497], ['Gondar', 37.47, 12.6], ['Bahir Dar', 37.39, 11.59], ['Adigrat', 39.46, 14.28], ['Shire', 38.28, 14.1], ['Dessie', 39.63, 11.13], ['Metema', 36.16, 12.96]];
-    const tg = svg.append('g');
-    towns.forEach(([n, x, y]) => { const [px, py] = proj([x, y]); tg.append('circle').attr('cx', px).attr('cy', py).attr('r', 2.4).style('fill', 'var(--color-fg-muted)'); tg.append('text').attr('x', px + 5).attr('y', py - 4).style('font-size', '11px').text(n); });
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Map of conflict events in Tigray and Amhara, 4 to 11 December 2026');
+    const eth = feats.find((f) => f.properties.name === 'Ethiopia');
+    feats.filter((f) => f.properties.kind === 'country').forEach((f) => svg.append('path').attr('class', 'land').attr('d', path(f)));
+    if (v !== 'Irob') {
+      svg.append('g').selectAll('path').data(regs.slice().sort((a, b) => /Tigray|Amhara/.test(a.properties.name) - /Tigray|Amhara/.test(b.properties.name))).join('path')
+        .attr('class', (f) => 'rg ' + ((v ? f.properties.name === v : /Tigray|Amhara/.test(f.properties.name)) ? 'focus' : 'other')).attr('d', path);
+    }
+    feats.filter((f) => f.properties.kind === 'country' && f.properties.name !== 'Ethiopia').forEach((f) => svg.append('path').attr('class', 'bd').attr('d', path(f)));
+    if (eth) svg.append('path').attr('class', 'bd').style('stroke-dasharray', 'none').style('opacity', .5).attr('d', path(eth));
 
-    const rows = ev.data.filter((r) => !reg || r.region === reg || (reg === 'Irob' && IROB.test(r.place))).map((r) => ({...r, lat: +r.lat, lon: +r.lon}));
-    // spread pins that sit on top of each other
-    const pts = rows.map((r) => { const [x, y] = proj([r.lon, r.lat]); return {r, x, y}; });
-    pts.forEach((p, i) => { let k = 0; for (let j = 0; j < i; j++) if (Math.hypot(pts[j].x - p.x, pts[j].y - p.y) < 14) k++; if (k) { const a = k * 2.4; const rr = 14 + 4 * k; p.x += Math.cos(a) * rr; p.y += Math.sin(a) * rr; } });
+    const inBox = ([x, y], pad) => x > pad && x < W - pad && y > 14 && y < H - 8;
+    const countries = v === 'Irob' ? [['ERITREA', 39.52, 14.565]] : [['ERITREA', 38.7, 15.15], ['SUDAN', 35.35, 13.6], ['AFAR', 40.55, 12.4], ['OROMIA', 37.6, 9.05]];
+    const regionsL = v === 'Irob' ? [['Irob', 39.6, 14.33]] : [['Tigray', 38.75, 13.55], ['Amhara', 38.25, 11.0]];
+    countries.forEach(([n, x, y]) => { const p = proj([x, y]); if (inBox(p, 30)) svg.append('text').attr('class', 'country').attr('x', p[0]).attr('y', p[1]).attr('text-anchor', 'middle').text(n); });
+    regionsL.forEach(([n, x, y]) => { const p = proj([x, y]); if (inBox(p, 30)) svg.append('text').attr('class', 'region').attr('x', p[0]).attr('y', p[1]).attr('text-anchor', 'middle').text(n); });
+    const towns = v === 'Irob' ? [['Adigrat', 39.462, 14.277], ['Zalambessa', 39.39, 14.525], ['Dawhan', 39.625, 14.415], ['Alitena', 39.52, 14.45]]
+      : [['Mekelle', 39.475, 13.497], ['Gondar', 37.47, 12.6], ['Bahir Dar', 37.39, 11.59], ['Adigrat', 39.46, 14.28], ['Shire', 38.28, 14.1], ['Dessie', 39.63, 11.13], ['Metema', 36.16, 12.96], ['Debre Birhan', 39.53, 9.68]];
+    towns.forEach(([n, x, y]) => {
+      const [px, py] = proj([x, y]); if (!inBox([px, py], 10)) return;
+      svg.append('circle').attr('cx', px).attr('cy', py).attr('r', 2.2).style('fill', 'var(--color-fg-muted)');
+      svg.append('text').attr('class', 'town').attr('x', px + 5).attr('y', py + 11).text(n);
+    });
+
+    const rows = window.tgVisible(ev.data);
+    const pts = rows.map((r) => { const [x, y] = proj([+r.lon, +r.lat]); return {r, x, y}; });
+    pts.forEach((p, i) => {
+      let k = 0;
+      for (let j = 0; j < i; j++) if (Math.hypot(pts[j].x - p.x, pts[j].y - p.y) < 10) k++;
+      if (k) { const a = k * 2.4, rr = 9 + 3 * k; p.x += Math.cos(a) * rr; p.y += Math.sin(a) * rr; }
+    });
     pts.sort((a, b) => a.y - b.y);
-    const sc = W < 520 ? .85 : 1;
     const tip = d3.select(el).append('div').attr('class', 'tg-tip').attr('hidden', '');
-    const show = (p, x, y) => {
-      const r = p.r;
+    const show = (p) => {
+      const r = p.r, one = window.tgOneSided(r);
       tip.attr('hidden', null).html('');
-      tip.append('b').text(r.place);
-      tip.append('div').attr('class', 'm').text(window.tgSpan(r) + ' · ' + r.region + ', ' + r.zone + ' zone · ' + r.event_type);
-      tip.append('div').style('margin', '6px 0').text(r.summary);
+      tip.append('div').attr('class', 't').text(r.place);
+      tip.append('div').attr('class', 'm').text(window.tgSpan(r) + ' · ' + r.region + ', ' + r.zone + ' · ' + r.event_type);
+      const b = tip.append('div').style('margin-top', '7px');
+      b.append('span').attr('class', 'tg-badge ' + (r.confidence === 'Monitor-confirmed' ? 'c' : one ? 'x' : 'r')).text(one ? r.confidence + ': one-sided' : r.confidence);
+      tip.append('div').attr('class', 's').text(r.summary);
       tip.append('div').attr('class', 'm').text('Actors: ' + r.actors);
-      tip.append('div').attr('class', 'm').text('Fatalities: ' + r.fatalities + ' · ' + r.confidence + ' · location: ' + r.precision);
-      const s = tip.append('div').attr('class', 'm').style('margin-top', '4px').text('Source: ');
+      tip.append('div').attr('class', 'm').text('Fatalities: ' + r.fatalities + ' · Location: ' + r.precision);
+      const s = tip.append('div').attr('class', 'm').style('margin-top', '6px').text('Source: ');
       [[r.source, r.url], [r.source2, r.url2]].filter((z) => z[0]).forEach((z, i) => {
         if (i) s.append('span').text('; ');
-        if (isHttp(z[1])) s.append('a').attr('href', z[1]).attr('target', '_blank').attr('rel', 'noopener').text(z[0]); else s.append('span').text(z[0]);
+        if (window.tgIsHttp(z[1])) s.append('a').attr('href', z[1]).attr('target', '_blank').attr('rel', 'noopener').text(z[0]); else s.append('span').text(z[0]);
       });
-      const tw = Math.min(300, W - 20), node = tip.node();
-      const th = node.offsetHeight;
-      let left = x + 14, top = y - th / 2;
-      if (left + tw > W) left = x - tw - 14;
-      left = Math.max(6, Math.min(left, W - tw - 6));
-      top = Math.max(6, Math.min(top, H - th - 6));
-      tip.style('left', left + 'px').style('top', top + 'px').style('width', tw + 'px');
+      const node = tip.node(), tw = node.offsetWidth, th = node.offsetHeight;
+      let left = p.x + 14, top = p.y - th / 2 - 8;
+      if (left + tw > W - 8) left = p.x - tw - 14;
+      tip.style('left', Math.max(8, Math.min(left, W - tw - 8)) + 'px').style('top', Math.max(8, Math.min(top, H - th - 8)) + 'px');
     };
-    const g = svg.append('g').selectAll('g').data(pts).join('g').attr('class', 'tg-pin').attr('tabindex', 0)
-      .attr('role', 'button').attr('aria-label', (p) => p.r.place + ', ' + window.tgSpan(p.r) + ': ' + p.r.event_type)
-      .attr('transform', (p) => `translate(${p.x},${p.y}) scale(${sc})`);
-    g.append('path').attr('d', pinPath).style('fill', (p) => COL[p.r.actor_sector] || COL.Unattributed);
-    g.append('circle').attr('cy', -16).attr('r', 3).style('fill', '#fff');
-    const pick = (ev2, p) => { svg.selectAll('.tg-pin').classed('on', (q) => q === p); show(p, p.x, p.y - 16 * sc); window.tgState.sel = p.r.id; document.querySelectorAll('#log tbody tr').forEach((tr) => tr.classList.toggle('hit', tr.getAttribute('data-key') === p.r.id)); };
-    g.on('mouseenter', pick).on('click', (e, p) => { e.stopPropagation(); pick(e, p); }).on('focus', pick)
-      .on('mouseleave', () => {});
-    svg.on('click', () => { tip.attr('hidden', ''); svg.selectAll('.tg-pin').classed('on', false); });
-    el.addEventListener('mouseleave', () => { tip.attr('hidden', ''); svg.selectAll('.tg-pin').classed('on', false); });
-    if (!rows.length) svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').text('No events for this region');
+    const hide = () => { tip.attr('hidden', ''); window.tgSelect(null); };
+    const g = svg.append('g').selectAll('g').data(pts).join('g')
+      .attr('class', (p) => 'tg-pin ' + (window.tgOneSided(p.r) ? 'claim' : 'solid'))
+      .attr('data-eid', (p) => p.r.id).attr('tabindex', 0).attr('role', 'button')
+      .attr('aria-label', (p) => p.r.place + ', ' + window.tgSpan(p.r) + ': ' + p.r.event_type + (window.tgOneSided(p.r) ? ' (one-sided claim)' : ''))
+      .attr('transform', (p) => `translate(${p.x},${p.y})`);
+    g.append('path').attr('class', 'p').attr('d', PIN)
+      .style('fill', (p) => window.tgOneSided(p.r) ? null : (window.tgCOL[p.r.actor_sector] || window.tgCOL.Unattributed))
+      .style('stroke', (p) => window.tgOneSided(p.r) ? (window.tgCOL[p.r.actor_sector] || window.tgCOL.Unattributed) : null);
+    g.append('circle').attr('cy', -10.5).attr('r', 1.9).style('fill', (p) => window.tgOneSided(p.r) ? (window.tgCOL[p.r.actor_sector] || window.tgCOL.Unattributed) : '#fff');
+    const pick = (e, p) => { if (e && e.stopPropagation) e.stopPropagation(); window.tgSelect(p.r.id); show(p); };
+    g.on('mouseenter', pick).on('click', pick).on('focus', pick);
+    svg.on('click', hide);
+    el.onmouseleave = hide;
+    window.tgShowOnMap = (id) => { const p = pts.find((q) => q.r.id === id); if (p) { window.tgSelect(id); show(p); } };
+    if (!rows.length) svg.append('text').attr('class', 'town').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').text('No events in this view');
   });
 }
 </script>
 
 <script>
 {
-  const COL = {'NSAG': '#d62839', 'Security Forces': '#1d6b3a', 'Unattributed': '#8a8f98'};
-  const REG = {Tigray: '#c2410c', Amhara: '#2b6cb0'};
-  const isHttp = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
+  dash.draw('lanes', (el) => {
+    const ev = dash.data('events');
+    el.classList.remove('dash-skeleton');
+    if (ev.status !== 'ok') { el.textContent = ev.status === 'error' ? 'Could not load.' : '—'; return; }
+    el.textContent = '';
+    const W = el.clientWidth, H = el.clientHeight;
+    const rows = window.tgVisible(ev.data);
+    const days = d3.range(4, 12), lanes = ['Tigray', 'Amhara'];
+    const L = 58, R = 6, T = 8, B = 22, lh = (H - T - B - 8) / 2;
+    const x = d3.scaleBand().domain(days).range([L, W - R]).paddingInner(.12);
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Events per day in Tigray and Amhara, 4 to 11 December');
+    lanes.forEach((ln, i) => {
+      const y0 = T + i * (lh + 8);
+      svg.append('rect').attr('class', 'lane').attr('x', L).attr('y', y0).attr('width', W - L - R).attr('height', lh).attr('rx', 4);
+      svg.append('text').attr('x', 0).attr('y', y0 + lh / 2 + 4).style('font-weight', 600).style('fill', 'var(--color-fg)').text(ln);
+      days.forEach((d) => {
+        const on = rows.filter((r) => r.region === ln && +r.date.slice(8) === d);
+        const cx = x(d) + x.bandwidth() / 2, rr = Math.min(5.2, x.bandwidth() / 5);
+        if (!on.length && d >= 9) svg.append('line').attr('class', 'gap').attr('x1', cx).attr('x2', cx).attr('y1', y0 + 6).attr('y2', y0 + lh - 6);
+        on.forEach((r, k) => {
+          const col = k % 2, row = Math.floor(k / 2);
+          const one = window.tgOneSided(r), c = window.tgCOL[r.actor_sector] || window.tgCOL.Unattributed;
+          svg.append('circle').attr('class', 'dot ' + (one ? 'claim' : 'solid')).attr('data-eid', r.id)
+            .attr('cx', cx + (col ? rr + 1.5 : -(rr + 1.5))).attr('cy', y0 + lh - 9 - row * (rr * 2 + 3)).attr('r', rr)
+            .style('fill', one ? null : c).style('stroke', one ? c : null)
+            .on('mouseenter click', (e) => { e.stopPropagation(); if (window.tgShowOnMap) window.tgShowOnMap(r.id); else window.tgSelect(r.id); })
+            .append('title').text(r.place + ' · ' + r.event_type);
+        });
+      });
+    });
+    days.forEach((d) => svg.append('text').attr('x', x(d) + x.bandwidth() / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(W < 360 && d % 2 ? '' : d));
+    svg.append('text').attr('x', 0).attr('y', H - 4).text('Dec');
+  });
 
-  dash.draw('days', (el) => {
-    const d = dash.data('byday');
+  const CONF = {'Monitor-confirmed': 'var(--sf)', 'Reported': 'color-mix(in srgb, var(--color-fg) 45%, transparent)', 'Claimed': 'var(--nsag)', 'Unverified': 'color-mix(in srgb, var(--nsag) 45%, transparent)'};
+  dash.draw('confbar', (el) => {
+    const d = dash.data('byconf');
+    el.textContent = '';
+    if (d.status !== 'ok' || !d.data) return;
+    const tot = d3.sum(d.data, (r) => r.n) || 1;
+    d.data.forEach((r) => { if (!r.n) return; const i = document.createElement('i'); i.style.width = (r.n / tot * 100) + '%'; i.style.background = CONF[r.confidence]; el.appendChild(i); });
+  });
+  dash.draw('confrows', (el) => {
+    const d = dash.data('byconf');
     el.classList.remove('dash-skeleton');
     if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
     el.textContent = '';
-    const max = d3.max(d.data, (r) => r.total) || 1;
     d.data.forEach((r, i) => {
-      const row = document.createElement('div'); row.className = 'tg-row';
-      const lab = document.createElement('span'); lab.textContent = (+r.day.slice(8)) + ' Dec';
-      const bar = document.createElement('div'); bar.className = 'bar';
-      [['tigray', REG.Tigray, 'Tigray'], ['amhara', REG.Amhara, 'Amhara']].forEach(([k, c, n]) => {
-        if (!r[k]) return; const s = document.createElement('i'); s.style.width = (r[k] / max * 100) + '%'; s.style.background = c; s.title = n + ': ' + r[k]; bar.appendChild(s);
-      });
-      const v = document.createElement('span'); v.className = 'v'; v.textContent = r.total;
-      v.setAttribute('data-source', 'byday'); v.setAttribute('data-field', 'total'); v.setAttribute('data-row', String(i));
-      row.append(lab, bar, v); el.appendChild(row);
+      const sw = document.createElement('span'); sw.className = 'tg-sw'; sw.style.background = CONF[r.confidence];
+      const lab = document.createElement('span'); lab.textContent = r.confidence === 'Monitor-confirmed' ? 'Confirmed by a monitor' : r.confidence === 'Claimed' ? 'Claimed by a party (one-sided)' : r.confidence === 'Unverified' ? 'Unverified (one-sided)' : 'Reported';
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = r.n;
+      v.setAttribute('data-source', 'byconf'); v.setAttribute('data-field', 'n'); v.setAttribute('data-row', String(i));
+      el.append(sw, lab, v);
     });
   });
 
@@ -812,38 +930,41 @@ window.addEventListener('load',()=>{runAll();let w=innerWidth;addEventListener('
     el.textContent = '';
     const max = d3.max(d.data, (r) => r.n) || 1;
     d.data.forEach((r, i) => {
-      const row = document.createElement('div'); row.className = 'tg-row tg-trow';
+      const row = document.createElement('div'); row.className = 'tg-type';
       const lab = document.createElement('span'); lab.textContent = r.event_type;
-      const bar = document.createElement('div'); bar.className = 'bar';
-      const s = document.createElement('i'); s.style.width = (r.n / max * 100) + '%'; s.style.background = dash.colors[0]; bar.appendChild(s);
+      const b = document.createElement('div'); b.className = 'b'; const fill = document.createElement('i'); fill.style.width = (r.n / max * 100) + '%'; b.appendChild(fill);
       const v = document.createElement('span'); v.className = 'v'; v.textContent = r.n;
       v.setAttribute('data-source', 'bytype'); v.setAttribute('data-field', 'n'); v.setAttribute('data-row', String(i));
-      row.append(lab, bar, v); el.appendChild(row);
+      row.append(lab, b, v); el.appendChild(row);
     });
   });
 
   dash.draw('log', (el) => {
     const d = dash.data('events');
     el.textContent = '';
-    if (d.status !== 'ok') {
-      const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 7;
-      td.textContent = d.status === 'error' ? 'The incident log could not load.' : '—'; return;
-    }
-    const reg = window.tgState.reg;
-    d.data.filter((r) => !reg || r.region === reg || (reg === 'Irob' && /Irob|Dawhan|Alitena|Asimba|Adigrat|Zalambessa/.test(r.place))).forEach((r) => {
-      const tr = el.insertRow(); tr.setAttribute('data-key', r.id);
-      if (window.tgState.sel === r.id) tr.classList.add('hit');
-      const c = (t, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = t; return td; };
-      c(window.tgSpan(r), 'd');
-      c(r.region);
-      const p = tr.insertCell(); const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = COL[r.actor_sector] || COL.Unattributed; p.append(dot, document.createTextNode(r.place));
-      c(r.event_type);
-      c(r.summary);
-      c(r.confidence, 'conf tg-hide');
-      const s = tr.insertCell();
+    if (d.status !== 'ok') { const td = el.insertRow().insertCell(); td.colSpan = 7; td.textContent = d.status === 'error' ? 'The incident log could not load.' : '—'; return; }
+    window.tgVisible(d.data).forEach((r) => {
+      const one = window.tgOneSided(r);
+      const tr = el.insertRow(); tr.setAttribute('data-key', r.id); tr.setAttribute('data-eid', r.id);
+      if (one) tr.classList.add('claimrow');
+      const c = (cls) => { const td = tr.insertCell(); if (cls) td.className = cls; return td; };
+      c('d').textContent = window.tgSpan(r);
+      const pl = c('pl'); pl.textContent = r.place; const sm = document.createElement('small'); sm.textContent = r.region + ', ' + r.zone; pl.appendChild(sm);
+      c('hide-s').textContent = r.event_type;
+      const a = c('hide-s'); const act = document.createElement('span'); act.className = 'act'; const dot = document.createElement('i');
+      const col = window.tgCOL[r.actor_sector] || window.tgCOL.Unattributed;
+      if (one) { dot.style.border = '1.5px dashed ' + col; } else dot.style.background = col;
+      act.append(dot, document.createTextNode(r.actor_sector === 'NSAG' ? 'NSAG' : r.actor_sector)); a.appendChild(act);
+      c('w').textContent = r.summary;
+      const cf = c(); const bd = document.createElement('span'); bd.className = 'tg-badge ' + (r.confidence === 'Monitor-confirmed' ? 'c' : one ? 'x' : 'r'); bd.textContent = r.confidence === 'Monitor-confirmed' ? 'Confirmed' : r.confidence; cf.appendChild(bd);
+      const s = c('src');
       [[r.source, r.url], [r.source2, r.url2]].filter((z) => z[0]).forEach((z, i) => {
         if (i) s.appendChild(document.createTextNode('; '));
-        if (isHttp(z[1])) { const a = document.createElement('a'); a.href = z[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = z[0]; s.appendChild(a); } else s.appendChild(document.createTextNode(z[0]));
+        if (window.tgIsHttp(z[1])) { const l = document.createElement('a'); l.href = z[1]; l.target = '_blank'; l.rel = 'noopener'; l.textContent = z[0]; l.addEventListener('click', (e) => e.stopPropagation()); s.appendChild(l); } else s.appendChild(document.createTextNode(z[0]));
+      });
+      tr.addEventListener('click', () => {
+        if (window.tgShowOnMap) window.tgShowOnMap(r.id);
+        document.querySelectorAll('#map-card').forEach((m) => m.scrollIntoView({behavior: 'smooth', block: 'nearest'}));
       });
     });
   });
